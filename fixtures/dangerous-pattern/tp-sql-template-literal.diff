@@ -1,0 +1,13 @@
+# expect-line: 4
+diff --git a/lib/users.ts b/lib/users.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/users.ts
+@@ -0,0 +1,6 @@
++import { pool } from "./db";
++
++export async function findUserByEmail(email: string) {
++  const { rows } = await pool.query(`SELECT * FROM users WHERE email = '${email}'`);
++  return rows[0];
++}

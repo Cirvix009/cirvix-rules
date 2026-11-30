@@ -1,0 +1,16 @@
+# expect-line: 3
+diff --git a/app/api/webhooks/clerk/route.ts b/app/api/webhooks/clerk/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/webhooks/clerk/route.ts
+@@ -0,0 +1,9 @@
++import { db } from "@/lib/db";
++
++export async function POST(request: Request) {
++  const payload = await request.json();
++  if (payload.type === "user.created") {
++    await db.user.create({ data: { clerkId: payload.data.id, email: payload.data.email_addresses[0].email_address } });
++  }
++  return Response.json({ received: true });
++}

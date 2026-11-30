@@ -1,0 +1,20 @@
+diff --git a/app/api/profile/route.ts b/app/api/profile/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/profile/route.ts
+@@ -0,0 +1,14 @@
++import { z } from "zod";
++import { auth } from "@/auth";
++import { db } from "@/lib/db";
++
++const Body = z.object({ name: z.string().min(1).max(100) });
++
++export async function PATCH(req: Request) {
++  const session = await auth();
++  if (!session?.user?.id) return new Response("Unauthorized", { status: 401 });
++  const parsed = Body.safeParse(await req.json());
++  if (!parsed.success) return new Response("Bad request", { status: 400 });
++  await db.user.update({ where: { id: session.user.id }, data: parsed.data });
++  return Response.json({ ok: true });
++}

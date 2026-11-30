@@ -1,0 +1,14 @@
+diff --git a/supabase/migrations/20261104_audit.sql b/supabase/migrations/20261104_audit.sql
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/supabase/migrations/20261104_audit.sql
+@@ -0,0 +1,8 @@
++create schema if not exists private;
++
++create table private.audit_log (
++  id bigint generated always as identity primary key,
++  actor uuid,
++  action text not null,
++  created_at timestamptz default now()
++);

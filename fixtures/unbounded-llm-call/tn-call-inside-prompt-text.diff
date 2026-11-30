@@ -1,0 +1,11 @@
+diff --git a/lib/prompts.ts b/lib/prompts.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/prompts.ts
+@@ -0,0 +1,5 @@
++export const SYSTEM_PROMPT = `You write TypeScript. Example of a call:
++
++  const res = await openai.chat.completions.create({ model: "gpt-4o", messages });
++
++Always set max_completion_tokens in real code.`;

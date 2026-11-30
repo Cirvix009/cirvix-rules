@@ -1,0 +1,13 @@
+# expect-line: 5
+diff --git a/app/go/route.ts b/app/go/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/go/route.ts
+@@ -0,0 +1,6 @@
++import { NextResponse, type NextRequest } from "next/server";
++
++export function GET(request: NextRequest) {
++  const next = request.nextUrl.searchParams.get("next") ?? "/";
++  return NextResponse.redirect(new URL(next, request.url));
++}

@@ -1,0 +1,17 @@
+# expect-line: 8
+diff --git a/pages/api/orders.ts b/pages/api/orders.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/pages/api/orders.ts
+@@ -0,0 +1,10 @@
++import type { NextApiRequest, NextApiResponse } from "next";
++import { getServerSession } from "next-auth";
++import { prisma } from "@/lib/prisma";
++
++export default async function handler(req: NextApiRequest, res: NextApiResponse) {
++  const session = await getServerSession(req, res, {});
++  if (!session) return res.status(401).end();
++  const order = await prisma.order.create({ data: req.body });
++  res.json(order);
++}

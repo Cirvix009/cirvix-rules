@@ -1,0 +1,9 @@
+# expect-line: 12
+diff --git a/supabase/migrations/20261001_todos.sql b/supabase/migrations/20261001_todos.sql
+index 1a2b3c4..5d6e7f8 100644
+--- a/supabase/migrations/20261001_todos.sql
++++ b/supabase/migrations/20261001_todos.sql
+@@ -10,2 +10,3 @@
+ create index todos_user_id_idx on todos (user_id);
+ 
++alter table todos disable row level security;

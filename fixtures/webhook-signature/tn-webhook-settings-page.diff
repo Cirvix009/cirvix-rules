@@ -1,0 +1,12 @@
+diff --git a/app/settings/webhooks/page.tsx b/app/settings/webhooks/page.tsx
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/settings/webhooks/page.tsx
+@@ -0,0 +1,6 @@
++import { listWebhooks } from "@/lib/webhooks";
++
++export default async function WebhooksPage() {
++  const hooks = await listWebhooks();
++  return <ul>{hooks.map((h) => <li key={h.id}>{h.url}</li>)}</ul>;
++}

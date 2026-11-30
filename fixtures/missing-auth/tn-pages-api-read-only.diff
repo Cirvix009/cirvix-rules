@@ -1,0 +1,13 @@
+diff --git a/pages/api/stats.ts b/pages/api/stats.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/pages/api/stats.ts
+@@ -0,0 +1,7 @@
++import type { NextApiRequest, NextApiResponse } from "next";
++import { getPublicStats } from "@/lib/stats";
++
++export default async function handler(_req: NextApiRequest, res: NextApiResponse) {
++  res.setHeader("Cache-Control", "s-maxage=60");
++  res.json(await getPublicStats());
++}

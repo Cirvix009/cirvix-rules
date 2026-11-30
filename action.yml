@@ -1,0 +1,49 @@
+name: Cirvix rules
+description: Deterministic security checks on pull-request diffs. Supabase RLS, missing auth, unsigned webhooks, leaked secrets and more. No account needed.
+author: Cirvix
+branding:
+  icon: shield
+  color: gray-dark
+
+inputs:
+  fail-on:
+    description: Fail the job when a finding is at or above this severity (critical, high, medium, low, info, none).
+    required: false
+    default: high
+  ignore:
+    description: Paths to skip, as globs separated by commas or newlines (e.g. "fixtures/**, docs/**").
+    required: false
+    default: ""
+  rules:
+    description: Only run these rule ids, separated by commas. Default is all rules.
+    required: false
+    default: ""
+  github-token:
+    description: Token used to read the pull request diff. The default job token is enough.
+    required: false
+    default: ${{ github.token }}
+  diff-file:
+    description: Check this unified diff file instead of fetching the pull request diff.
+    required: false
+    default: ""
+
+outputs:
+  findings:
+    description: Number of findings.
+    value: ${{ steps.check.outputs.findings }}
+  failed:
+    description: '"true" when a finding met the fail-on threshold.'
+    value: ${{ steps.check.outputs.failed }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/action/index.mjs"
+      env:
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_IGNORE: ${{ inputs.ignore }}
+        INPUT_RULES: ${{ inputs.rules }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_DIFF_FILE: ${{ inputs.diff-file }}

@@ -1,0 +1,18 @@
+diff --git a/app/posts/[id]/actions.ts b/app/posts/[id]/actions.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/posts/[id]/actions.ts
+@@ -0,0 +1,12 @@
++"use server";
++
++import { redirect } from "next/navigation";
++import { requireUser } from "@/lib/auth";
++import { db } from "@/lib/db";
++
++export async function publish(id: string) {
++  const user = await requireUser();
++  const post = await db.post.update({ where: { id, authorId: user.id }, data: { published: true } });
++  if (!post) redirect("/dashboard");
++  redirect(`/posts/${post.slug}`);
++}

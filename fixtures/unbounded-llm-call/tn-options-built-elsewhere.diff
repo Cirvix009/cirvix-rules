@@ -1,0 +1,18 @@
+diff --git a/lib/llm.ts b/lib/llm.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/llm.ts
+@@ -0,0 +1,12 @@
++import OpenAI from "openai";
++import type { ChatCompletionCreateParamsNonStreaming } from "openai/resources";
++
++const openai = new OpenAI();
++
++export async function complete(params: ChatCompletionCreateParamsNonStreaming) {
++  return openai.chat.completions.create({ ...params, max_completion_tokens: 800 });
++}
++
++export async function completeRaw(params: ChatCompletionCreateParamsNonStreaming) {
++  return openai.chat.completions.create(params);
++}

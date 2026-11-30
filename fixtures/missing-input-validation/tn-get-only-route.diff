@@ -1,0 +1,13 @@
+diff --git a/app/api/search/route.ts b/app/api/search/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/search/route.ts
+@@ -0,0 +1,7 @@
++import { db } from "@/lib/db";
++
++export async function GET(req: Request) {
++  const q = new URL(req.url).searchParams.get("q") ?? "";
++  const results = await db.post.findMany({ where: { title: { contains: q } }, take: 20 });
++  return Response.json(results);
++}

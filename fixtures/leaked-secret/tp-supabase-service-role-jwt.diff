@@ -1,0 +1,11 @@
+# expect-line: 4
+diff --git a/scripts/backfill.ts b/scripts/backfill.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/scripts/backfill.ts
+@@ -0,0 +1,4 @@
++import { createClient } from "@supabase/supabase-js";
++
++const url = "https://qwertyuiopasdfgh.supabase.co";
++const supabase = createClient(url, "{{FAKE_SUPABASE_SERVICE_JWT}}");

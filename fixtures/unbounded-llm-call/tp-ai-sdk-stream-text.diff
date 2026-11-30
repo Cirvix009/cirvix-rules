@@ -1,0 +1,16 @@
+# expect-line: 5
+diff --git a/lib/ai/stream.ts b/lib/ai/stream.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/ai/stream.ts
+@@ -0,0 +1,9 @@
++import { streamText } from "ai";
++import { openai } from "@ai-sdk/openai";
++
++export function streamAnswer(question: string) {
++  return streamText({
++    model: openai("gpt-4o"),
++    prompt: question,
++  });
++}

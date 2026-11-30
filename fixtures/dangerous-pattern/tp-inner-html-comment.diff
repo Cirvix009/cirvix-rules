@@ -1,0 +1,15 @@
+# expect-line: 4
+diff --git a/components/Comment.tsx b/components/Comment.tsx
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/components/Comment.tsx
+@@ -0,0 +1,8 @@
++export function Comment({ comment }: { comment: { author: string; body: string } }) {
++  return (
++    <div className="comment">
++      <div dangerouslySetInnerHTML={{ __html: comment.body }} />
++      <span>{comment.author}</span>
++    </div>
++  );
++}

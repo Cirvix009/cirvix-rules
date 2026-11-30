@@ -1,0 +1,19 @@
+diff --git a/app/api/rename/route.ts b/app/api/rename/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/rename/route.ts
+@@ -0,0 +1,13 @@
++import { auth } from "@/auth";
++import { db } from "@/lib/db";
++
++export async function POST(req: Request) {
++  const session = await auth();
++  if (!session?.user?.id) return new Response("Unauthorized", { status: 401 });
++  const body: unknown = await req.json();
++  if (typeof body !== "object" || body === null || typeof (body as { name?: unknown }).name !== "string") {
++    return new Response("Bad request", { status: 400 });
++  }
++  await db.user.update({ where: { id: session.user.id }, data: { name: (body as { name: string }).name } });
++  return Response.json({ ok: true });
++}

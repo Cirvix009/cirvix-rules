@@ -1,0 +1,9 @@
+diff --git a/app/api/projects/route.ts b/app/api/projects/route.ts
+index 1a2b3c4..5d6e7f8 100644
+--- a/app/api/projects/route.ts
++++ b/app/api/projects/route.ts
+@@ -8,3 +8,3 @@
+   const { name } = (await req.json()) as { name: string };
+-  const project = await db.project.create({ data: { name, ownerId: userId } });
++  const project = await db.project.create({ data: { name: name.trim(), ownerId: userId } });
+   return Response.json(project);

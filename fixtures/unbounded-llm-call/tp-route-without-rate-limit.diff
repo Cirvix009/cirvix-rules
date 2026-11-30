@@ -1,0 +1,20 @@
+# expect-line: 7
+diff --git a/app/api/chat/route.ts b/app/api/chat/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/chat/route.ts
+@@ -0,0 +1,13 @@
++import Anthropic from "@anthropic-ai/sdk";
++
++const anthropic = new Anthropic();
++
++export async function POST(req: Request) {
++  const { prompt } = (await req.json()) as { prompt: string };
++  const msg = await anthropic.messages.create({
++    model: "claude-sonnet-5-5",
++    max_tokens: 1024,
++    messages: [{ role: "user", content: prompt }],
++  });
++  return Response.json(msg.content);
++}

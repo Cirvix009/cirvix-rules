@@ -1,0 +1,12 @@
+# expect-line: 4
+diff --git a/config/aws.ts b/config/aws.ts
+index 1a2b3c4..5d6e7f8 100644
+--- a/config/aws.ts
++++ b/config/aws.ts
+@@ -1,4 +1,5 @@
+ export const awsConfig = {
+   region: "us-east-1",
+-  accessKeyId: process.env.AWS_ACCESS_KEY_ID,
++  // TODO move back to env
++  accessKeyId: "{{FAKE_AWS_KEY_ID}}",
+ };

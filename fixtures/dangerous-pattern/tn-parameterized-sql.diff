@@ -1,0 +1,15 @@
+diff --git a/lib/orders.ts b/lib/orders.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/orders.ts
+@@ -0,0 +1,9 @@
++import { pool } from "./db";
++import { sql } from "drizzle-orm";
++
++export async function ordersFor(userId: string) {
++  const { rows } = await pool.query("SELECT * FROM orders WHERE user_id = $1", [userId]);
++  return rows;
++}
++
++export const recent = (since: Date) => sql`select * from orders where created_at > ${since}`;

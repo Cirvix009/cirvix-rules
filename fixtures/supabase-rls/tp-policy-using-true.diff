@@ -1,0 +1,17 @@
+# expect-line: 10
+diff --git a/supabase/migrations/20261102_notes.sql b/supabase/migrations/20261102_notes.sql
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/supabase/migrations/20261102_notes.sql
+@@ -0,0 +1,10 @@
++create table if not exists notes (
++  id bigint generated always as identity primary key,
++  user_id uuid not null references auth.users,
++  body text
++);
++
++alter table notes enable row level security;
++
++create policy "anyone can edit notes" on notes
++  for update using (true);

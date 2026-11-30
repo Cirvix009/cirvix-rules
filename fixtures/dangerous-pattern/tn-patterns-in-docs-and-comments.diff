@@ -1,0 +1,11 @@
+diff --git a/lib/lint-messages.ts b/lib/lint-messages.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/lint-messages.ts
+@@ -0,0 +1,5 @@
++// Bad: db.query(`SELECT * FROM users WHERE id = ${id}`)
++export const messages = {
++  eval: "Do not call eval(userInput); parse JSON with JSON.parse instead.",
++  redirect: "Never redirect(searchParams.get('next')) without checking it.",
++};

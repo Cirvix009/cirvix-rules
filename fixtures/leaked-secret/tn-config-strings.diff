@@ -1,0 +1,13 @@
+diff --git a/lib/config.ts b/lib/config.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/config.ts
+@@ -0,0 +1,7 @@
++export const config = {
++  csrfTokenHeader: "x-csrf-token-header-name",
++  sessionTokenCookie: "next-auth.session-token",
++  passwordResetPath: "/account/password/reset",
++  apiKeyHeaderName: "x-api-key-header",
++  tokenizerModel: "o200k_base",
++};

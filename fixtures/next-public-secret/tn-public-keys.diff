@@ -1,0 +1,10 @@
+diff --git a/.env.local b/.env.local
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/.env.local
+@@ -0,0 +1,4 @@
++NEXT_PUBLIC_SUPABASE_URL=https://qwertyuiopasdfgh.supabase.co
++NEXT_PUBLIC_SUPABASE_ANON_KEY=anon-key-from-dashboard
++NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_live_from_dashboard
++NEXT_PUBLIC_POSTHOG_KEY=phc_from_dashboard

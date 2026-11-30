@@ -1,0 +1,13 @@
+diff --git a/lib/sms.ts b/lib/sms.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/sms.ts
+@@ -0,0 +1,7 @@
++import twilio from "twilio";
++
++const client = twilio(process.env.TWILIO_SID, process.env.TWILIO_TOKEN);
++
++export async function sendCode(to: string, code: string) {
++  await client.messages.create({ to, from: process.env.TWILIO_FROM, body: `Your code is ${code}` });
++}

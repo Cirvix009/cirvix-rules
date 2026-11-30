@@ -1,0 +1,16 @@
+# expect-line: 3
+diff --git a/app/api/webhooks/stripe/route.ts b/app/api/webhooks/stripe/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/webhooks/stripe/route.ts
+@@ -0,0 +1,9 @@
++import { grantAccess } from "@/lib/billing";
++
++export async function POST(req: Request) {
++  const event = await req.json();
++  if (event.type === "checkout.session.completed") {
++    await grantAccess(event.data.object.customer);
++  }
++  return new Response("ok");
++}

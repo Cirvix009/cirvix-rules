@@ -1,0 +1,14 @@
+# expect-line: 11
+diff --git a/lib/summarize.ts b/lib/summarize.ts
+index 1a2b3c4..5d6e7f8 100644
+--- a/lib/summarize.ts
++++ b/lib/summarize.ts
+@@ -10,3 +10,7 @@
+ export async function summarize(text: string) {
+-  return text.slice(0, 200);
++  const res = await openai.chat.completions.create({
++    model: "gpt-4o",
++    messages: [{ role: "user", content: `Summarize:\n${text}` }],
++  });
++  return res.choices[0]?.message.content ?? "";
+ }

@@ -1,0 +1,13 @@
+diff --git a/app/api/contact/route.ts b/app/api/contact/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/contact/route.ts
+@@ -0,0 +1,7 @@
++import { sendMail } from "@/lib/mail";
++
++export async function POST(req: Request) {
++  const form = await req.formData();
++  await sendMail({ subject: "Contact form", text: String(form.get("message") ?? "") });
++  return Response.json({ ok: true });
++}

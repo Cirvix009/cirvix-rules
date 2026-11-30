@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm bench
+      - name: Action bundle is up to date
+        run: |
+          if ! git diff --quiet -- action/index.mjs; then
+            echo "::error file=action/index.mjs::action/index.mjs is stale. Run pnpm build and commit it."
+            git diff --stat -- action/index.mjs
+            exit 1
+          fi

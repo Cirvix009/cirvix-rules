@@ -1,0 +1,13 @@
+diff --git a/app/login/done/route.ts b/app/login/done/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/login/done/route.ts
+@@ -0,0 +1,7 @@
++import { NextResponse, type NextRequest } from "next/server";
++
++export function GET(request: NextRequest) {
++  const next = request.nextUrl.searchParams.get("next") ?? "/";
++  const safe = next.startsWith("/") && !next.startsWith("//") ? next : "/";
++  return NextResponse.redirect(new URL(safe, request.url));
++}

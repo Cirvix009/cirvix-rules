@@ -1,0 +1,14 @@
+# expect-line: 4
+diff --git a/pages/api/admin/delete-user.ts b/pages/api/admin/delete-user.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/pages/api/admin/delete-user.ts
+@@ -0,0 +1,7 @@
++import type { NextApiRequest, NextApiResponse } from "next";
++import { prisma } from "../../../lib/prisma";
++
++export default async function handler(req: NextApiRequest, res: NextApiResponse) {
++  await prisma.user.delete({ where: { id: req.body.id } });
++  res.status(200).json({ deleted: true });
++}

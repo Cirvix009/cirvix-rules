@@ -1,0 +1,22 @@
+# Runs this repo's own Action on its pull requests (dogfooding).
+name: Cirvix rules
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout is only needed here because we use the local action (./).
+      # Other repos use `uses: Cirvix009/cirvix-rules@v0` and need no checkout.
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          fail-on: high
+          # Fixtures are deliberately vulnerable code.
+          ignore: fixtures/**, action/index.mjs

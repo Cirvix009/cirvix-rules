@@ -1,0 +1,65 @@
+{
+  "name": "@cirvix/rules",
+  "version": "0.1.0",
+  "description": "Deterministic security rules for AI-written pull requests: Supabase RLS, missing auth, unsigned webhooks, leaked secrets, and more.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cirvix009/cirvix-rules.git"
+  },
+  "homepage": "https://github.com/Cirvix009/cirvix-rules#readme",
+  "bugs": "https://github.com/Cirvix009/cirvix-rules/issues",
+  "keywords": [
+    "security",
+    "code-review",
+    "static-analysis",
+    "nextjs",
+    "supabase",
+    "github-action",
+    "diff"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "cirvix-rules": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "tsup",
+    "prepare": "tsup",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "tsx scripts/bench.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@types/node": "^22",
+    "eslint": "^9",
+    "eslint-config-prettier": "^10",
+    "prettier": "^3",
+    "tsup": "^8",
+    "tsx": "^4",
+    "typescript": "~5.7",
+    "typescript-eslint": "^8",
+    "vitest": "^3"
+  }
+}

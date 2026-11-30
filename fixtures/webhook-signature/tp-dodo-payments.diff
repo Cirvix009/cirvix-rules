@@ -1,0 +1,15 @@
+# expect-line: 4
+diff --git a/src/app/api/webhooks/dodo/route.ts b/src/app/api/webhooks/dodo/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/src/app/api/webhooks/dodo/route.ts
+@@ -0,0 +1,8 @@
++import { NextResponse } from "next/server";
++import { activateSubscription } from "@/lib/subscriptions";
++
++export const POST = async (req: Request) => {
++  const body = await req.json();
++  if (body.type === "subscription.active") await activateSubscription(body.data.customer.email);
++  return NextResponse.json({ ok: true });
++};

@@ -1,0 +1,24 @@
+diff --git a/app/api/generate/route.ts b/app/api/generate/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/generate/route.ts
+@@ -0,0 +1,18 @@
++import OpenAI from "openai";
++import { Ratelimit } from "@upstash/ratelimit";
++import { Redis } from "@upstash/redis";
++
++const openai = new OpenAI();
++const ratelimit = new Ratelimit({ redis: Redis.fromEnv(), limiter: Ratelimit.slidingWindow(10, "1 m") });
++
++export async function POST(req: Request) {
++  const ip = req.headers.get("x-forwarded-for") ?? "anon";
++  const { success } = await ratelimit.limit(ip);
++  if (!success) return new Response("Too many requests", { status: 429 });
++  const res = await openai.chat.completions.create({
++    model: "gpt-4o-mini",
++    max_completion_tokens: 512,
++    messages: [{ role: "user", content: "hello" }],
++  });
++  return Response.json(res.choices[0]?.message);
++}

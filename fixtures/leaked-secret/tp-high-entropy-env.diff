@@ -1,0 +1,9 @@
+# expect-line: 2
+diff --git a/.env b/.env
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/.env
+@@ -0,0 +1,2 @@
++DATABASE_HOST=localhost
++INTERNAL_API_TOKEN=q8Z2vLr7XpT4mN9wKc3HbY6fJd1sGa5E

@@ -1,0 +1,14 @@
+# expect-line: 5
+diff --git a/app/settings/actions.ts b/app/settings/actions.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/settings/actions.ts
+@@ -0,0 +1,7 @@
++"use server";
++
++import { db } from "@/lib/db";
++
++export async function updatePlan(userId: string, plan: "free" | "pro") {
++  await db.user.update({ where: { id: userId }, data: { plan } });
++}

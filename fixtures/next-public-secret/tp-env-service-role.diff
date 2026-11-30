@@ -1,0 +1,9 @@
+# expect-line: 2
+diff --git a/.env.local b/.env.local
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/.env.local
+@@ -0,0 +1,2 @@
++NEXT_PUBLIC_SUPABASE_URL=https://qwertyuiopasdfgh.supabase.co
++NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY={{FAKE_SUPABASE_SERVICE_JWT}}

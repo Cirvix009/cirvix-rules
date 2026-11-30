@@ -1,0 +1,14 @@
+diff --git a/app/api/embed/route.ts b/app/api/embed/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/embed/route.ts
+@@ -0,0 +1,8 @@
++import OpenAI from "openai";
++
++const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
++
++export async function GET() {
++  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
++  return Response.json({ appUrl, ready: Boolean(openai) });
++}

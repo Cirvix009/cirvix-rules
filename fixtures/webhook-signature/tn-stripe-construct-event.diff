@@ -1,0 +1,19 @@
+diff --git a/app/api/webhooks/stripe/route.ts b/app/api/webhooks/stripe/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/webhooks/stripe/route.ts
+@@ -0,0 +1,13 @@
++import Stripe from "stripe";
++
++const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
++
++export async function POST(req: Request) {
++  const body = await req.text();
++  const signature = req.headers.get("stripe-signature")!;
++  const event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
++  if (event.type === "checkout.session.completed") {
++    // fulfil
++  }
++  return new Response("ok");
++}

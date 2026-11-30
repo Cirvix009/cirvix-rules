@@ -1,0 +1,19 @@
+diff --git a/supabase/migrations/20261105_invoices.sql b/supabase/migrations/20261105_invoices.sql
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/supabase/migrations/20261105_invoices.sql
+@@ -0,0 +1,5 @@
++create table "public"."invoices" (
++  id uuid primary key,
++  user_id uuid references auth.users,
++  amount_cents integer not null
++);
+diff --git a/supabase/migrations/20261105_invoices_rls.sql b/supabase/migrations/20261105_invoices_rls.sql
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/supabase/migrations/20261105_invoices_rls.sql
+@@ -0,0 +1,2 @@
++alter table public.invoices enable row level security;
++create policy "own invoices" on public.invoices for select to authenticated using (auth.uid() = user_id);

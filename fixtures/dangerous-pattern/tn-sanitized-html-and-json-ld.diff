@@ -1,0 +1,16 @@
+diff --git a/components/Article.tsx b/components/Article.tsx
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/components/Article.tsx
+@@ -0,0 +1,10 @@
++import DOMPurify from "isomorphic-dompurify";
++
++export function Article({ html, jsonLd }: { html: string; jsonLd: object }) {
++  return (
++    <article>
++      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
++      <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />
++    </article>
++  );
++}

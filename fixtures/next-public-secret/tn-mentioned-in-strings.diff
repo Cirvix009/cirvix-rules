@@ -1,0 +1,12 @@
+diff --git a/lib/env.ts b/lib/env.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/lib/env.ts
+@@ -0,0 +1,6 @@
++// Never expose keys as NEXT_PUBLIC_OPENAI_API_KEY; the browser bundle would contain them.
++export function openAiKey(): string {
++  const key = process.env.OPENAI_API_KEY;
++  if (!key) throw new Error("Set OPENAI_API_KEY on the server (not NEXT_PUBLIC_OPENAI_API_KEY).");
++  return key;
++}

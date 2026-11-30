@@ -1,0 +1,19 @@
+# expect-line: 9
+diff --git a/app/posts/actions.ts b/app/posts/actions.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/posts/actions.ts
+@@ -0,0 +1,12 @@
++"use server";
++
++import { getCurrentUser } from "@/lib/session";
++import { db } from "@/lib/db";
++
++export async function createPost(formData: FormData) {
++  const user = await getCurrentUser();
++  if (!user) throw new Error("Unauthorized");
++  const title = formData.get("title") as string;
++  const body = formData.get("body") as string;
++  await db.post.create({ data: { title, body, authorId: user.id } });
++}

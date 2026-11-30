@@ -1,0 +1,11 @@
+diff --git a/components/Map.tsx b/components/Map.tsx
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/components/Map.tsx
+@@ -0,0 +1,5 @@
++"use client";
++
++import mapboxgl from "mapbox-gl";
++
++mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ?? "";

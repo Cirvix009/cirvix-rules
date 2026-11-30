@@ -1,0 +1,12 @@
+# expect-line: 1
+diff --git a/supabase/migrations/20261101_profiles.sql b/supabase/migrations/20261101_profiles.sql
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/supabase/migrations/20261101_profiles.sql
+@@ -0,0 +1,5 @@
++create table public.profiles (
++  id uuid primary key references auth.users on delete cascade,
++  email text not null,
++  stripe_customer_id text
++);

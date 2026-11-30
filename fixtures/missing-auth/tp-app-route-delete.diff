@@ -1,0 +1,14 @@
+# expect-line: 3
+diff --git a/app/api/projects/[id]/route.ts b/app/api/projects/[id]/route.ts
+new file mode 100644
+index 0000000..e69de29
+--- /dev/null
++++ b/app/api/projects/[id]/route.ts
+@@ -0,0 +1,7 @@
++import { db } from "@/lib/db";
++
++export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
++  const { id } = await params;
++  await db.project.delete({ where: { id } });
++  return Response.json({ ok: true });
++}
