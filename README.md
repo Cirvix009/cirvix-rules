@@ -27,6 +27,8 @@ Run `npx github:Cirvix009/cirvix-rules rules` to print the same list.
 - It can't see middleware. If `middleware.ts` protects a route, `missing-auth` may still flag that route. The message says so.
 - It is pattern matching, not data-flow analysis. It will miss things. That trade is on purpose.
 
+For the checks that a rule can't do, see our guide [How to check AI-written code before you merge it](https://join.cirvix.com/guides/check-ai-code-before-merging).
+
 ## GitHub Action: 30-second setup
 
 Add `.github/workflows/cirvix.yml`:
