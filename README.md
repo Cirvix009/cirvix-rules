@@ -4,7 +4,7 @@ Security checks for AI-written pull requests. Eight deterministic rules for the 
 
 No LLM, no account, no network calls beyond fetching the diff. Every finding names the rule, the line, why it matters, and what to change. The rules lean toward precision: if a rule can't see enough of the file to be sure, it says nothing.
 
-This is the open rule pack behind [Cirvix](https://github.com/Cirvix009). It runs on its own as a GitHub Action or a CLI.
+This is the open rule pack from [Cirvix](https://join.cirvix.com/), an AI code reviewer that runs the old and the new version of a pull request and shows which results changed. Cirvix is not open yet and has a waitlist. The rules here work today, on their own, as a GitHub Action or a CLI.
 
 ## What it catches
 
@@ -19,7 +19,7 @@ This is the open rule pack behind [Cirvix](https://github.com/Cirvix009). It run
 | `missing-input-validation` | medium   | Handlers that read `req.json()`, `req.body` or `formData` and use it without zod, valibot, yup, a `typeof` check, or similar.                                                                                                                                                                            |
 | `unbounded-llm-call`       | medium   | OpenAI, Anthropic and Vercel AI SDK calls with no output token limit, and API routes that call an LLM with no rate limit or budget check.                                                                                                                                                                |
 
-Run `npx @cirvix/rules rules` to print the same list.
+Run `npx github:Cirvix009/cirvix-rules rules` to print the same list.
 
 ### What it does not do
 
@@ -66,16 +66,16 @@ Lockfiles, `node_modules`, `vendor`, `dist`, `build`, `.next`, minified files, s
 
 ```sh
 # Check what you're about to push
-git diff main...HEAD | npx @cirvix/rules check
+git diff main...HEAD | npx github:Cirvix009/cirvix-rules check
 
 # Check a saved diff, only fail on critical
-npx @cirvix/rules check changes.diff --fail-on critical
+npx github:Cirvix009/cirvix-rules check changes.diff --fail-on critical
 
 # JSON for scripts
-git diff --staged | npx @cirvix/rules check --format json
+git diff --staged | npx github:Cirvix009/cirvix-rules check --format json
 ```
 
-> Not published to npm yet. Until it is, run it from a clone: `pnpm install && pnpm build && git diff | node dist/cli.js check`.
+> This runs straight from GitHub, because the package is not on npm yet. The first run builds it and takes about a minute. You need Node 18.18 or newer and Git.
 
 Output looks like this:
 
@@ -99,6 +99,8 @@ CRITICAL app/api/webhooks/stripe/route.ts:3  webhook-signature
 Exit codes: `0` nothing at the threshold, `1` findings at or above it, `2` bad usage or unreadable input.
 
 ## Library
+
+Install it with `npm install github:Cirvix009/cirvix-rules`.
 
 ```ts
 import { checkDiff, parseDiff, runRules, rules } from "@cirvix/rules";
