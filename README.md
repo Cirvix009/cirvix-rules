@@ -66,11 +66,12 @@ Lockfiles, `node_modules`, `vendor`, `dist`, `build`, `.next`, minified files, s
 
 ## Check Supabase row level security in CI
 
-To run only the Supabase rule, add this to the step above:
+To run only the Supabase rule, use this step in the workflow above:
 
 ```yaml
-        with:
-          rules: supabase-rls
+- uses: Cirvix009/cirvix-rules@v0
+  with:
+    rules: supabase-rls
 ```
 
 It stops a pull request that creates a public table without row level security, turns it off, or adds a policy with `true`. It can't tell whether a condition is the right one. For that you need a test that signs in as two different users: [How to check Supabase row level security in CI](https://join.cirvix.com/guides/supabase-rls-in-ci) shows both together.
